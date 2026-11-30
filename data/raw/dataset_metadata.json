@@ -1,0 +1,23 @@
+{
+    "dataset_name": "Concrete Compressive Strength (UCI ID: 165)",
+    "problem_type": "Regression",
+    "target_column": "compressive_strength",
+    "source_page": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "direct_download_url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+    "file_path": "data\\raw\\concrete_data.csv",
+    "recorded_at": "2026-11-30 17:51:09",
+    "num_rows": 1030,
+    "num_columns": 9,
+    "columns": [
+        "cement",
+        "blast_furnace_slag",
+        "fly_ash",
+        "water",
+        "superplasticizer",
+        "coarse_aggregate",
+        "fine_aggregate",
+        "age",
+        "compressive_strength"
+    ],
+    "sha256_hash": "022715c8d99757e0b105d10ec07e7464f7a8f1f199869c7f234639903e2dc16d"
+}
