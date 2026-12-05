@@ -1,0 +1,46 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "cement",
+      "blast_furnace_slag",
+      "fly_ash",
+      "water",
+      "superplasticizer",
+      "coarse_aggregate",
+      "fine_aggregate",
+      "age"
+    ],
+    "data": [
+      [
+        531.3,
+        0.0,
+        0.0,
+        141.8,
+        28.2,
+        852.1,
+        893.7,
+        3.0
+      ],
+      [
+        475.0,
+        0.0,
+        0.0,
+        228.0,
+        0.0,
+        932.0,
+        594.0,
+        7.0
+      ],
+      [
+        277.05,
+        0.0,
+        97.39,
+        160.6,
+        11.83,
+        973.9,
+        875.61,
+        3.0
+      ]
+    ]
+  }
+}
