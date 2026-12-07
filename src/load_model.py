@@ -5,7 +5,7 @@ import mlflow
 import mlflow.pyfunc
 import pandas as pd
 
-from mlflow_tracking import REGISTERED_MODEL_NAME, CHAMPION_ALIAS
+from src.mlflow_tracking import REGISTERED_MODEL_NAME, CHAMPION_ALIAS
 
 # الأعمدة بالترتيب اللي الموديل اتدرب بيه
 FEATURE_COLUMNS = [
