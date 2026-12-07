@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concrete AI | Strength Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #253047;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .status {
+            color: #4ade80;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        .intro h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #94a3b8;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: #151f32;
+            border: 1px solid #293750;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #0b1120;
+            border: 1px solid #35445e;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #60a5fa;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .result-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            min-height: 350px;
+        }
+
+        .result-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin: 20px 0 5px;
+        }
+
+        .unit {
+            color: #94a3b8;
+        }
+
+        .result-message {
+            margin-top: 25px;
+            color: #94a3b8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #f87171;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .fields {
+                grid-template-columns: 1fr;
+            }
+
+            .intro h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Concrete AI</div>
+    <div class="status">● Prediction API</div>
+</header>
+
+<main>
+    <section class="intro">
+        <h1>Concrete Strength Predictor</h1>
+        <p>AI-powered prediction of concrete compressive strength.</p>
+    </section>
+
+    <div class="dashboard">
+
+        <section class="card">
+            <h2>Concrete Parameters</h2>
+            <p class="subtitle">
+                Enter the concrete composition and age.
+            </p>
+
+            <form id="predictionForm">
+
+                <div class="fields">
+
+                    <div>
+                        <label>Cement (kg/m³)</label>
+                        <input type="number" name="cement"
+                            min="102" max="540" step="any"
+                            value="540" required>
+                    </div>
+
+                    <div>
+                        <label>Blast Furnace Slag (kg/m³)</label>
+                        <input type="number" name="blast_furnace_slag"
+                            min="0" max="359.4" step="any"
+                            value="0" required>
+                    </div>
+
+                    <div>
+                        <label>Fly Ash (kg/m³)</label>
+                        <input type="number" name="fly_ash"
+                            min="0" max="200.1" step="any"
+                            value="0" required>
+                    </div>
+
+                    <div>
+                        <label>Water (kg/m³)</label>
+                        <input type="number" name="water"
+                            min="121.75" max="247" step="any"
+                            value="162" required>
+                    </div>
+
+                    <div>
+                        <label>Superplasticizer (kg/m³)</label>
+                        <input type="number" name="superplasticizer"
+                            min="0" max="32.2" step="any"
+                            value="2.5" required>
+                    </div>
+
+                    <div>
+                        <label>Coarse Aggregate (kg/m³)</label>
+                        <input type="number" name="coarse_aggregate"
+                            min="801" max="1145" step="any"
+                            value="1040" required>
+                    </div>
+
+                    <div>
+                        <label>Fine Aggregate (kg/m³)</label>
+                        <input type="number" name="fine_aggregate"
+                            min="594" max="992.6" step="any"
+                            value="676" required>
+                    </div>
+
+                    <div>
+                        <label>Concrete Age (Days)</label>
+                        <input type="number" name="age"
+                            min="1" max="365" step="any"
+                            value="28" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predictButton">
+                    Predict Strength →
+                </button>
+
+                <p class="error" id="errorMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="card result-card">
+            <div class="result-icon">🏗️</div>
+            <h2>Prediction Result</h2>
+
+            <p class="subtitle">
+                Estimated Compressive Strength
+            </p>
+
+            <div class="result-number" id="result">--</div>
+            <div class="unit">MPa</div>
+
+            <p class="result-message" id="resultMessage">
+                Enter your concrete parameters and click
+                Predict Strength to see the model result.
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    Concrete AI | Machine Learning Prediction System
+</footer>
+
+<script>
+    const form = document.getElementById("predictionForm");
+    const button = document.getElementById("predictButton");
+    const result = document.getElementById("result");
+    const message = document.getElementById("resultMessage");
+    const error = document.getElementById("errorMessage");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        error.textContent = "";
+        button.disabled = true;
+        button.textContent = "Predicting...";
+
+        const formData = new FormData(form);
+        const data = {};
+
+        for (const [key, value] of formData.entries()) {
+            data[key] = Number(value);
+        }
+
+        try {
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const output = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    output.detail
+                    ? JSON.stringify(output.detail)
+                    : "Prediction request failed."
+                );
+            }
+
+            const prediction =
+                output.predicted_compressive_strength_mpa;
+
+            result.textContent = Number(prediction).toFixed(2);
+            message.textContent =
+                "Prediction completed successfully using the trained ML model.";
+
+        } catch (err) {
+            error.textContent = "Error: " + err.message;
+            result.textContent = "--";
+            message.textContent =
+                "Please check your inputs and API connection.";
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Predict Strength →";
+        }
+    });
+</script>
+
+</body>
+</html>
