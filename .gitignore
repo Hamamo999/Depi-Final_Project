@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 mlruns/
+.conda/
+.ipynb_checkpoints/
+*.log
+mlflow.db
