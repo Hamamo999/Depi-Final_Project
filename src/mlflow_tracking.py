@@ -70,3 +70,5 @@ if __name__ == "__main__":
     best = get_runs_table().iloc[0]
     print(f"Best run: {best['tags.mlflow.runName']}  (CV RMSE={best['metrics.cv_rmse_mean']:.3f})")
     register_model(best["run_id"])    
+
+    
