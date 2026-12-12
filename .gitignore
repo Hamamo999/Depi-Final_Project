@@ -8,3 +8,5 @@ mlruns/
 .ipynb_checkpoints/
 *.log
 mlflow.db
+venv/
+venv311/
